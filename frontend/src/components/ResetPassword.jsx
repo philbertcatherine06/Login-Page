@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import axios from "axios";
+import { asset } from "../asset.js";
 
 const API = import.meta.env.VITE_API_URL || "";
 const MIN_PASSWORD_LENGTH = 6;
@@ -92,11 +93,11 @@ export default function ResetPassword() {
       <main className="shell">
         <aside className="brand">
           <Link className="logo" to="/">
-            <img src="/images/logo.png" alt="DreamBoard" />
+            <img src={asset("images/logo.png")} alt="DreamBoard" />
           </Link>
           <h2>Your personal space to stay productive and reach your goals.</h2>
           <div className="art">
-            <img src="/images/login-banner.png" alt="Reset password banner" />
+            <img src={asset("images/login-banner.png")} alt="Reset password banner" />
           </div>
         </aside>
 
@@ -110,7 +111,7 @@ export default function ResetPassword() {
           <form onSubmit={handleSubmit} noValidate>
             <div className="field">
               <div className={`field-box ${fieldClass(errors.password, checked.password)}`}>
-                <img className="icon" src="/images/lock.svg" alt="" />
+                <img className="icon" src={asset("images/lock.svg")} alt="" />
                 <input
                   type={showPassword ? "text" : "password"}
                   placeholder="New password"
@@ -133,7 +134,7 @@ export default function ResetPassword() {
                   aria-label={showPassword ? "Hide password" : "Show password"}
                 >
                   <img
-                    src={showPassword ? "/images/eye-off.svg" : "/images/eye.svg"}
+                    src={showPassword ? asset("images/eye-off.svg") : asset("images/eye.svg")}
                     alt=""
                   />
                 </button>
@@ -145,7 +146,7 @@ export default function ResetPassword() {
               <div
                 className={`field-box ${fieldClass(errors.confirmPassword, checked.confirmPassword)}`}
               >
-                <img className="icon" src="/images/lock.svg" alt="" />
+                <img className="icon" src={asset("images/lock.svg")} alt="" />
                 <input
                   type="password"
                   placeholder="Confirm new password"

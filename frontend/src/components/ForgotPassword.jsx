@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
+import { asset } from "../asset.js";
 
 const API = import.meta.env.VITE_API_URL || "";
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -72,11 +73,11 @@ export default function ForgotPassword() {
       <main className="shell">
         <aside className="brand">
           <Link className="logo" to="/">
-            <img src="/images/logo.png" alt="DreamBoard" />
+            <img src={asset("images/logo.png")} alt="DreamBoard" />
           </Link>
           <h2>Your personal space to stay productive and reach your goals.</h2>
           <div className="art">
-            <img src="/images/login-banner.png" alt="Reset password banner" />
+            <img src={asset("images/login-banner.png")} alt="Reset password banner" />
           </div>
         </aside>
 
@@ -90,7 +91,7 @@ export default function ForgotPassword() {
           <form onSubmit={handleSubmit} noValidate>
             <div className="field">
               <div className={`field-box ${fieldClass(emailError, emailChecked)}`}>
-                <img className="icon" src="/images/email.svg" alt="" />
+                <img className="icon" src={asset("images/email.svg")} alt="" />
                 <input
                   type="email"
                   placeholder="Email Address"

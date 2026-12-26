@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
+import { asset } from "../asset.js";
 
 const API = import.meta.env.VITE_API_URL || "";
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -119,11 +120,11 @@ export default function Signup() {
       <main className="shell">
         <aside className="brand">
           <Link className="logo" to="/">
-            <img src="/images/logo.png" alt="DreamBoard" />
+            <img src={asset("images/logo.png")} alt="DreamBoard" />
           </Link>
           <h2>Your personal space to stay productive and reach your goals.</h2>
           <div className="art">
-            <img src="/images/Signup-banner.png" alt="Create account banner" />
+            <img src={asset("images/Signup-banner.png")} alt="Create account banner" />
           </div>
         </aside>
 
@@ -137,7 +138,7 @@ export default function Signup() {
           <form onSubmit={handleSubmit} noValidate>
             <div className="field">
               <div className={`field-box ${fieldClass(errors.name, checked.name)}`}>
-                <img className="icon" src="/images/user.svg" alt="" />
+                <img className="icon" src={asset("images/user.svg")} alt="" />
                 <input
                   placeholder="Full name"
                   value={name}
@@ -153,7 +154,7 @@ export default function Signup() {
 
             <div className="field">
               <div className={`field-box ${fieldClass(errors.email, checked.email)}`}>
-                <img className="icon" src="/images/email.svg" alt="" />
+                <img className="icon" src={asset("images/email.svg")} alt="" />
                 <input
                   type="email"
                   placeholder="Email Address"
@@ -170,7 +171,7 @@ export default function Signup() {
 
             <div className="field">
               <div className={`field-box ${fieldClass(errors.password, checked.password)}`}>
-                <img className="icon" src="/images/lock.svg" alt="" />
+                <img className="icon" src={asset("images/lock.svg")} alt="" />
                 <input
                   type="password"
                   placeholder="Password"
@@ -193,7 +194,7 @@ export default function Signup() {
               <div
                 className={`field-box ${fieldClass(errors.confirmPassword, checked.confirmPassword)}`}
               >
-                <img className="icon" src="/images/lock.svg" alt="" />
+                <img className="icon" src={asset("images/lock.svg")} alt="" />
                 <input
                   type="password"
                   placeholder="Confirm password"

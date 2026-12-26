@@ -1,11 +1,12 @@
 import { useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { asset } from "../asset.js";
 
 const NAV = [
-  { id: "dashboard", label: "Dashboard", icon: "/images/icon-home.svg" },
-  { id: "tasks", label: "My Tasks", icon: "/images/icon-tasks.svg" },
-  { id: "analytics", label: "Analytics", icon: "/images/icon-analytics.svg" },
-  { id: "settings", label: "Settings", icon: "/images/icon-settings.svg" },
+  { id: "dashboard", label: "Dashboard", icon: asset("images/icon-home.svg") },
+  { id: "tasks", label: "My Tasks", icon: asset("images/icon-tasks.svg") },
+  { id: "analytics", label: "Analytics", icon: asset("images/icon-analytics.svg") },
+  { id: "settings", label: "Settings", icon: asset("images/icon-settings.svg") },
 ];
 
 const STARTER_TASKS = [
@@ -126,16 +127,16 @@ export default function Dashboard() {
           aria-label="Open menu"
           onClick={() => setMenuOpen(true)}
         >
-          <img src="/images/icon-menu.svg" alt="" />
+          <img src={asset("images/icon-menu.svg")} alt="" />
         </button>
 
         <Link className="nav-brand" to="/dashboard" onClick={() => go("dashboard")}>
-          <img src="/images/logo.png" alt="" />
+          <img src={asset("images/logo.png")} alt="" />
           <span className="nav-title">DreamBoard</span>
         </Link>
 
         <label className="search-wrap">
-          <img src="/images/icon-search.svg" alt="" />
+          <img src={asset("images/icon-search.svg")} alt="" />
           <input
             className="search"
             type="search"
@@ -147,7 +148,7 @@ export default function Dashboard() {
 
         <div className="nav-end">
           <button className="chip chip-notify" type="button" aria-label="0 notifications">
-            <img src="/images/icon-bell.svg" alt="" />
+            <img src={asset("images/icon-bell.svg")} alt="" />
             <span className="notify-badge">0</span>
           </button>
           <div className="chip chip-avatar" title={user.name}>
@@ -180,7 +181,7 @@ export default function Dashboard() {
             ))}
           </nav>
           <button className="logout" type="button" onClick={handleLogout}>
-            <img src="/images/icon-logout.svg" alt="" />
+            <img src={asset("images/icon-logout.svg")} alt="" />
             Logout
           </button>
         </aside>

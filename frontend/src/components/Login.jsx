@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
+import { asset } from "../asset.js";
 
 const API = import.meta.env.VITE_API_URL || "";
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -104,11 +105,11 @@ export default function Login() {
       <main className="shell">
         <aside className="brand">
           <Link className="logo" to="/">
-            <img src="/images/logo.png" alt="DreamBoard" />
+            <img src={asset("images/logo.png")} alt="DreamBoard" />
           </Link>
           <h2>Your personal space to stay productive and reach your goals.</h2>
           <div className="art">
-            <img src="/images/login-banner.png" alt="Sign in banner" />
+            <img src={asset("images/login-banner.png")} alt="Sign in banner" />
           </div>
         </aside>
 
@@ -122,7 +123,7 @@ export default function Login() {
           <form onSubmit={handleSubmit} noValidate>
             <div className="field">
               <div className={`field-box ${fieldClass(emailError, emailChecked)}`}>
-                <img className="icon" src="/images/email.svg" alt="" />
+                <img className="icon" src={asset("images/email.svg")} alt="" />
                 <input
                   type="email"
                   placeholder="Email Address"
@@ -140,7 +141,7 @@ export default function Login() {
 
             <div className="field">
               <div className={`field-box ${fieldClass(passwordError, passwordChecked)}`}>
-                <img className="icon" src="/images/lock.svg" alt="" />
+                <img className="icon" src={asset("images/lock.svg")} alt="" />
                 <input
                   type={showPassword ? "text" : "password"}
                   placeholder="Password"
@@ -159,7 +160,7 @@ export default function Login() {
                   aria-label={showPassword ? "Hide password" : "Show password"}
                 >
                   <img
-                    src={showPassword ? "/images/eye-off.svg" : "/images/eye.svg"}
+                    src={showPassword ? asset("images/eye-off.svg") : asset("images/eye.svg")}
                     alt=""
                   />
                 </button>
